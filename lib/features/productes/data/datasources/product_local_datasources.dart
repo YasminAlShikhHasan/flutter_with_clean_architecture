@@ -3,13 +3,16 @@ import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_clean/core/error/exception.dart';
 import 'package:flutter_clean/features/productes/data/modeles/product_model.dart';
+import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 
 abstract class ProductLocalDatasources {
   Future<List<ProductModel>> getCachAllproducts();
   Future<Unit> cachProduct(List<ProductModel> productModel);
 }
 
+@injectable
 class ProductLocalDatasourcesimpl implements ProductLocalDatasources {
   final SharedPreferences sharedPreferences;
 

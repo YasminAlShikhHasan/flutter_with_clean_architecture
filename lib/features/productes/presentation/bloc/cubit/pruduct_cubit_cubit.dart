@@ -5,12 +5,14 @@ import 'package:flutter_clean/core/error/failure.dart';
 import 'package:flutter_clean/core/string/failure_string.dart';
 import 'package:flutter_clean/features/productes/domain/entites/productes.dart';
 import 'package:flutter_clean/features/productes/domain/usecaces/get_all_product.dart';
+import 'package:injectable/injectable.dart';
+
 
 part 'pruduct_cubit_state.dart';
-
-class PruductCubitCubit extends Cubit<PruductCubitState> {
+@injectable
+class PruductCubit extends Cubit<PruductState> {
   final GetAllProductUseCase getAllProduct;
-  PruductCubitCubit(this.getAllProduct) : super(PruductCubitInitial());
+  PruductCubit(this.getAllProduct) : super(PruductInitial());
   Future<void> gitPOst() async {
     emit(LoadingState());
     final failureOrProduct = await getAllProduct();

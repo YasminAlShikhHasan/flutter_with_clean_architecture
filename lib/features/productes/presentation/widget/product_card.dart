@@ -1,13 +1,12 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_clean/core/app_color.dart';
 
 import 'package:flutter_clean/features/productes/domain/entites/productes.dart';
 
 class ProductCard extends StatelessWidget {
   final List<Productes> productes;
-  const ProductCard({Key? key, required this.productes}) : super(key: key);
+  const ProductCard({super.key, required this.productes});
 
   @override
   Widget build(BuildContext context) {
@@ -39,9 +38,11 @@ class ProductCard extends StatelessWidget {
                       child: Text(productes[index].title, style: TextStyle(color: AppColor().primarycolor,fontWeight: FontWeight.w700),),
                     ),
                     Expanded(flex: 2,
-                      child: Text(productes[index].description)),
-                    Text(productes[index].price.toString()+'\$',style: TextStyle(color: AppColor().secondaryColor)),
-                  ],
+                      child: 
+                      Text(productes[index].description),
+                      ),
+                    Text(productes[index].price.toString()+'\$',style: TextStyle(color: AppColor().secondaryColor)),]
+                  
                 ),
               ),
             );

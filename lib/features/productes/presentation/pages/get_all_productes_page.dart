@@ -5,7 +5,9 @@ import 'package:flutter_clean/core/widget/loading.dart';
 import 'package:flutter_clean/features/productes/presentation/bloc/cubit/pruduct_cubit_cubit.dart';
 import 'package:flutter_clean/features/productes/presentation/widget/message_display_widget.dart';
 import 'package:flutter_clean/features/productes/presentation/widget/product_card.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class GetAllProductesPage extends StatefulWidget {
   const GetAllProductesPage({super.key});
 
@@ -15,11 +17,7 @@ class GetAllProductesPage extends StatefulWidget {
 
 
 class _GetAllProductesPageState extends State<GetAllProductesPage> {
-  @override
-  void setState(VoidCallback fn) {
-    context.read<PruductCubitCubit>().gitPOst();
-    super.setState(fn);
-  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(appBar: _buildAppBar(), body: _buildBody());
@@ -35,7 +33,7 @@ class _GetAllProductesPageState extends State<GetAllProductesPage> {
   Widget _buildBody() {
     return Container(
       padding: EdgeInsets.all(20),
-      child: BlocConsumer<PruductCubitCubit, PruductCubitState>(
+      child: BlocConsumer<PruductCubit, PruductState>(
         listener: (context, state) {
           if (state is FailedGetProduct) {
             ScaffoldMessenger.of(context).showSnackBar(

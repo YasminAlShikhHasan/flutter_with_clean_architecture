@@ -6,9 +6,10 @@ import 'package:flutter_clean/features/productes/data/datasources/product_local_
 import 'package:flutter_clean/features/productes/data/datasources/product_remote_datasource.dart';
 import 'package:flutter_clean/features/productes/domain/entites/productes.dart';
 import 'package:flutter_clean/features/productes/domain/repositories/product_repo.dart';
+import 'package:injectable/injectable.dart';
 
 // typedef Future<Unit> deleteOrUpdateOrAddProduct();
-
+@injectable
 class PruductRepoImpl implements ProductRepo {
   final ProductRemoteDatasource dataSource;
   final ProductLocalDatasources localdataSource;
